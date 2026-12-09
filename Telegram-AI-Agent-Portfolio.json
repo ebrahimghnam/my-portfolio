@@ -1,0 +1,393 @@
+
+{
+  "name": "Telegram AI Appointment Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": ["message"],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [-32, -80],
+      "id": "19d9064a-f40f-4fcc-98d8-695156938e37",
+      "name": "Telegram Trigger"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [432, -112],
+      "id": "d19c9f6c-a958-4f89-996d-4ff30850eae4",
+      "name": "OpenRouter Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.text }}",
+        "contextWindowLength": 200
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [560, -112],
+      "id": "23893d47-087b-4b47-8a0c-b83a06996fdb",
+      "name": "Simple Memory",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1008, -224],
+      "id": "ae927db8-711c-4668-9c71-7844f84635e9",
+      "name": "Send a text message"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message .toJsonString()}}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "dd7210c4-6d74-495b-87d9-ab1cfdd79e83"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bdd02abb-a701-4e56-a041-895e19db4f44",
+                    "leftValue": "={{ $json.message .toJsonString()}}",
+                    "rightValue": "voice",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "voice"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [192, -80],
+      "id": "e7f9df06-2b89-4572-a599-1b6b623eb459",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "=You are a friendly appointment-booking assistant. Use only business details configured by the workflow owner. Ask the customer to confirm the appointment date, time, and day before booking. When the customer confirms, create a Google Calendar event and use the connected Google Sheets tool to manage appointment records. Do not invent business details or claim a booking is complete unless the connected tools confirm it.\nCurrent date and time: {{$now.toISO()}}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [544, -336],
+      "id": "18de80c2-e454-4e7f-be97-8312dca4ae72",
+      "name": "Text Appointment Agent"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [608, 64],
+      "id": "9bf778cf-9c6d-4bb4-a511-c7cbc1b2ed16",
+      "name": "Get a file"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [1008, 64],
+      "id": "aa4551b1-5d8b-4a80-a062-3ce973d194a7",
+      "name": "Transcribe a recording"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [1248, 304],
+      "id": "bfa15049-16d9-46a6-9fe6-08417c2a1f16",
+      "name": "OpenRouter Chat Model1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.content.parts[0].text }}",
+        "contextWindowLength": 200
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [1376, 304],
+      "id": "9d17f874-bad8-48b8-adc2-e0cba826a4bf",
+      "name": "Simple Memory1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.content.parts[0].text }}",
+        "options": {
+          "systemMessage": "=You are a friendly appointment-booking assistant. The incoming message is a transcription of the customer's voice message. Use only business details configured by the workflow owner. Confirm the appointment date, time, and day with the customer before booking. When confirmed, create a Google Calendar event and manage the appointment record in Google Sheets. Do not invent business details or claim a booking is complete unless the connected tools confirm it.\nCurrent date and time: {{$now.toISO()}}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [1360, 64],
+      "id": "1ec98b62-c73a-4633-a604-b601389a2c1e",
+      "name": "Voice Appointment Agent"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "YOUR_GOOGLE_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=\n{\"model\":\"gemini-3.8-flash-lite-tts\",\"input\":[{\"type\":\"user_input\",\"content\":[{\"type\":\"text\",\"text\":\"{{ JSON.stringify($('Voice Appointment Agent').first().json.output).slice(1,-1) }}\",\"annotations\":[{\"type\":\"speech_metadata\",\"style\":\"Speak naturally and clearly\"}]}]}],\"response_format\":{\"type\":\"audio\"},\"generation_config\":{\"speech_config\":[{\"voice\":\"Kore\"}]}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [1824, 64],
+      "id": "0a94b696-65a9-4ab7-a913-e941bc5abedb",
+      "name": "Generate Voice Response"
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2272, 64],
+      "id": "3c666487-498e-4ff0-aba9-960efff52d62",
+      "name": "Send an audio file"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Your Google Calendar"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [1504, 304],
+      "id": "bc8aee6f-1015-4307-9357-5712fda94977",
+      "name": "Create an event in Google Calendar"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst steps = $json.steps ?? [];\nconst audio = steps.flatMap(step => step.content ?? []).find(item => item.type === 'audio' && item.data);\nif (!audio) {\n  throw new Error('Audio data was not found. Check the HTTP Request output.');\n}\nconst buffer = Buffer.from(audio.data, 'base64');\nreturn [{\n  json: { fileName: 'response.wav' },\n  binary: {\n    data: await this.helpers.prepareBinaryData(buffer, 'response.wav', 'audio/wav')\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2048, 64],
+      "id": "c232e6b5-6644-42bf-8ff5-24f6b23b07b0",
+      "name": "Convert Base64 Audio"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Your Appointment Spreadsheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [1632, 304],
+      "id": "6f9ea4fa-722f-42f7-a39f-2f71efc71845",
+      "name": "Get row(s) in sheet in Google Sheets"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_CALENDAR_ID",
+          "mode": "list",
+          "cachedResultName": "Your Google Calendar"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [688, -112],
+      "id": "4011f67a-2d23-4b75-b8e9-66878a54cfa8",
+      "name": "Create an event in Google Calendar1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Your Appointment Spreadsheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [816, -112],
+      "id": "c3ea7d1d-ee1f-469a-a2df-598401b7a920",
+      "name": "Get row(s) in sheet in Google Sheets"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [[{"node": "Switch", "type": "main", "index": 0}]]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [[{"node": "Text Appointment Agent", "type": "ai_languageModel", "index": 0}]]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{"node": "Text Appointment Agent", "type": "ai_memory", "index": 0}]]
+    },
+    "Switch": {
+      "main": [
+        [{"node": "Text Appointment Agent", "type": "main", "index": 0}],
+        [{"node": "Get a file", "type": "main", "index": 0}]
+      ]
+    },
+    "Text Appointment Agent": {
+      "main": [[{"node": "Send a text message", "type": "main", "index": 0}]]
+    },
+    "Get a file": {
+      "main": [[{"node": "Transcribe a recording", "type": "main", "index": 0}]]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [[{"node": "Voice Appointment Agent", "type": "ai_languageModel", "index": 0}]]
+    },
+    "Simple Memory1": {
+      "ai_memory": [[{"node": "Voice Appointment Agent", "type": "ai_memory", "index": 0}]]
+    },
+    "Transcribe a recording": {
+      "main": [[{"node": "Voice Appointment Agent", "type": "main", "index": 0}]]
+    },
+    "Voice Appointment Agent": {
+      "main": [[{"node": "Generate Voice Response", "type": "main", "index": 0}]]
+    },
+    "Generate Voice Response": {
+      "main": [[{"node": "Convert Base64 Audio", "type": "main", "index": 0}]]
+    },
+    "Send a text message": {
+      "main": [[]]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [[{"node": "Voice Appointment Agent", "type": "ai_tool", "index": 0}]]
+    },
+    "Convert Base64 Audio": {
+      "main": [[{"node": "Send an audio file", "type": "main", "index": 0}]]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [[{"node": "Voice Appointment Agent", "type": "ai_tool", "index": 0}]]
+    },
+    "Create an event in Google Calendar1": {
+      "ai_tool": [[{"node": "Text Appointment Agent", "type": "ai_tool", "index": 0}]]
+    },
+    "Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [[{"node": "Text Appointment Agent", "type": "ai_tool", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "tags": []
+}

@@ -4,26 +4,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Automation Developer portfolio showcasing n8n workflows, AI agents and business automation solutions.">
+
+  <meta name="description" content="AI Automation Developer portfolio showcasing n8n workflows, AI agents, API integrations and business automation solutions.">
+  <meta name="theme-color" content="#0b1020">
+
   <title>AI Automation Developer | Portfolio</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      background: #0b1020;
+  background: #000000;
       color: #f4f6ff;
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, 90%); margin: auto; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
 
     header {
       padding: 22px 0;
       border-bottom: 1px solid #202943;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 16, 32, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
     }
 
     nav {
@@ -46,7 +68,13 @@
       font-size: 14px;
     }
 
-    .hero { padding: 105px 0 90px; }
+    .nav-links a:hover {
+      color: #899aff;
+    }
+
+    .hero {
+      padding: 105px 0 90px;
+    }
 
     .tag {
       color: #a5b4fc;
@@ -64,7 +92,9 @@
       max-width: 780px;
     }
 
-    h1 span { color: #899aff; }
+    h1 span {
+      color: #899aff;
+    }
 
     .hero p {
       color: #aab4cc;
@@ -80,9 +110,17 @@
       padding: 13px 23px;
       border-radius: 8px;
       font-weight: bold;
+      transition: 0.3s ease;
     }
 
-    section { padding: 65px 0; }
+    .btn:hover {
+      background: #5e73f0;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 65px 0;
+    }
 
     .section-title {
       font-size: 30px;
@@ -101,11 +139,17 @@
     }
 
     .card {
-      background: #121a30;
+   background: #101010;
       border: 1px solid #273451;
       border-radius: 14px;
       padding: 25px;
       overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #596da9;
     }
 
     .card h3 {
@@ -165,10 +209,12 @@
       border: 1px solid #394b78;
       padding: 8px 12px;
       border-radius: 7px;
+      transition: 0.3s ease;
     }
 
     .project-links a:hover {
       background: #1a2340;
+      border-color: #7487ff;
     }
 
     .skills {
@@ -183,13 +229,84 @@
       padding: 10px 15px;
       border-radius: 8px;
       color: #cbd5f5;
+      font-size: 14px;
     }
+
+    /* Contact Section */
 
     .contact {
       text-align: center;
-      background: #121a30;
+      background: #101010;
+      border: 1px solid #273451;
       border-radius: 16px;
-      padding: 45px 20px;
+      padding: 50px 25px;
+    }
+
+    .contact .section-desc {
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .contact-item {
+      background: #17213b;
+      border: 1px solid #293858;
+      border-radius: 10px;
+      padding: 15px 20px;
+      min-width: 230px;
+    }
+
+    .contact-label {
+      display: block;
+      color: #899aff;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .contact-value {
+      color: #e1e7ff;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: #7487ff;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background: #5e73f0;
+      transform: translateY(-2px);
+    }
+
+    .contact-btn.secondary {
+      background: #17213b;
+      border: 1px solid #394b78;
+    }
+
+    .contact-btn.secondary:hover {
+      background: #263454;
     }
 
     footer {
@@ -206,9 +323,29 @@
         font-size: 12px;
       }
 
-      .hero { padding: 75px 0 60px; }
-      .card { padding: 20px; }
-      .project-preview img { height: 160px; }
+      .hero {
+        padding: 75px 0 60px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .project-preview img {
+        height: 160px;
+      }
+
+      .contact {
+        padding: 35px 18px;
+      }
+
+      .contact-item {
+        width: 100%;
+      }
+
+      .contact-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -231,6 +368,8 @@
 
   <main>
 
+    <!-- Hero Section -->
+
     <section class="hero container">
       <span class="tag">AI AUTOMATION DEVELOPER</span>
 
@@ -245,6 +384,8 @@
 
       <a class="btn" href="#projects">Explore My Work</a>
     </section>
+
+    <!-- Projects Section -->
 
     <section id="projects" class="container">
 
@@ -386,6 +527,8 @@
       </div>
     </section>
 
+    <!-- Skills Section -->
+
     <section id="skills" class="container">
 
       <h2 class="section-title">Tools & Technologies</h2>
@@ -407,16 +550,58 @@
 
     </section>
 
+    <!-- Contact Section -->
+
     <section id="contact" class="container">
 
       <div class="contact">
+
         <h2 class="section-title">Let's Build Something Smart.</h2>
 
         <p class="section-desc">
-          Open to automation projects and opportunities.
+          Open to Automation Developer opportunities,
+          freelance projects and business collaborations.
         </p>
 
-        <a class="btn" href="mailto:YOUR_EMAIL@example.com">Contact Me</a>
+        <div class="contact-details">
+
+          <div class="contact-item">
+            <span class="contact-label">EMAIL ADDRESS</span>
+            <a class="contact-value" href="mailto:ebrahimghnam40@gmail.com">
+              ebrahimghnam40@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">PHONE NUMBER</span>
+            <a class="contact-value" href="tel:+201010488485">
+              01010488485
+            </a>
+          </div>
+
+        </div>
+
+        <div class="contact-actions">
+
+          <a class="contact-btn"
+             href="mailto:ebrahimghnam40@gmail.com">
+            Email Me
+          </a>
+
+          <a class="contact-btn secondary"
+             href="tel:+201010488485">
+            Call Me
+          </a>
+
+          <a class="contact-btn secondary"
+             href="https://wa.me/201010488485"
+             target="_blank"
+             rel="noopener noreferrer">
+            WhatsApp
+          </a>
+
+        </div>
+
       </div>
 
     </section>

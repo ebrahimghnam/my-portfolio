@@ -6,64 +6,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AI Automation Developer portfolio showcasing n8n workflows, AI agents and business automation solutions.">
   <title>AI Automation Developer | Portfolio</title>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       background: #0b1020;
       color: #f4f6ff;
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
+
     a { color: inherit; text-decoration: none; }
     .container { width: min(1100px, 90%); margin: auto; }
+
     header {
       padding: 22px 0;
       border-bottom: 1px solid #202943;
     }
-    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .logo { font-size: 21px; font-weight: bold; color: #8b9cff; }
-    .nav-links { display: flex; gap: 22px; color: #b9c2dc; font-size: 14px; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #8b9cff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: #b9c2dc;
+      font-size: 14px;
+    }
+
     .hero { padding: 105px 0 90px; }
+
     .tag {
-      color: #a5b4fc; background: #1a2340;
-      padding: 8px 14px; border-radius: 30px;
-      display: inline-block; font-size: 13px; margin-bottom: 24px;
+      color: #a5b4fc;
+      background: #1a2340;
+      padding: 8px 14px;
+      border-radius: 30px;
+      display: inline-block;
+      font-size: 13px;
+      margin-bottom: 24px;
     }
-    h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.1; max-width: 780px; }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.1;
+      max-width: 780px;
+    }
+
     h1 span { color: #899aff; }
-    .hero p { color: #aab4cc; max-width: 620px; margin: 24px 0 30px; font-size: 17px; }
-    .btn {
-      display: inline-block; background: #7487ff; color: white;
-      padding: 13px 23px; border-radius: 8px; font-weight: bold;
+
+    .hero p {
+      color: #aab4cc;
+      max-width: 620px;
+      margin: 24px 0 30px;
+      font-size: 17px;
     }
+
+    .btn {
+      display: inline-block;
+      background: #7487ff;
+      color: white;
+      padding: 13px 23px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
     section { padding: 65px 0; }
-    .section-title { font-size: 30px; margin-bottom: 12px; }
-    .section-desc { color: #aab4cc; margin-bottom: 30px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: #aab4cc;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
     .card {
-      background: #121a30; border: 1px solid #273451;
-      border-radius: 14px; padding: 25px;
+      background: #121a30;
+      border: 1px solid #273451;
+      border-radius: 14px;
+      padding: 25px;
       overflow: hidden;
     }
-    .card h3 { font-size: 20px; margin-bottom: 12px; }
-    .card p { color: #aab4cc; font-size: 14px; margin-bottom: 18px; }
-    .status { color: #a5b4fc; font-size: 12px; margin-bottom: 12px; display: block; }
-    .tools { color: #a5b4fc; font-size: 13px; }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aab4cc;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .status {
+      color: #a5b4fc;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .tools {
+      color: #a5b4fc;
+      font-size: 13px;
+    }
+
     .project-preview {
       display: block;
       margin: 0 0 20px;
       border-radius: 9px;
       overflow: hidden;
       border: 1px solid #394b78;
+      background: #0b1020;
     }
+
     .project-preview img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 190px;
+      object-fit: contain;
       transition: transform 0.3s ease;
     }
-    .project-preview:hover img { transform: scale(1.03); }
+
+    .project-preview:hover img {
+      transform: scale(1.03);
+    }
+
     .project-links {
       display: flex;
       flex-wrap: wrap;
@@ -71,29 +159,67 @@
       margin-top: 20px;
       font-size: 13px;
     }
+
     .project-links a {
       color: #a5b4fc;
       border: 1px solid #394b78;
       padding: 8px 12px;
       border-radius: 7px;
     }
-    .project-links a:hover { background: #1a2340; }
-    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skill { background: #17213b; border: 1px solid #293858; padding: 10px 15px; border-radius: 8px; color: #cbd5f5; }
-    .contact { text-align: center; background: #121a30; border-radius: 16px; padding: 45px 20px; }
-    footer { text-align: center; color: #75809b; padding: 30px 0; border-top: 1px solid #202943; font-size: 13px; }
+
+    .project-links a:hover {
+      background: #1a2340;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background: #17213b;
+      border: 1px solid #293858;
+      padding: 10px 15px;
+      border-radius: 8px;
+      color: #cbd5f5;
+    }
+
+    .contact {
+      text-align: center;
+      background: #121a30;
+      border-radius: 16px;
+      padding: 45px 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: #75809b;
+      padding: 30px 0;
+      border-top: 1px solid #202943;
+      font-size: 13px;
+    }
+
     @media(max-width: 600px) {
-      .nav-links { gap: 10px; font-size: 12px; }
+      .nav-links {
+        gap: 10px;
+        font-size: 12px;
+      }
+
       .hero { padding: 75px 0 60px; }
       .card { padding: 20px; }
+      .project-preview img { height: 160px; }
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="container">
       <nav>
         <a class="logo" href="#">Automation.dev</a>
+
         <div class="nav-links">
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
@@ -104,46 +230,80 @@
   </header>
 
   <main>
+
     <section class="hero container">
       <span class="tag">AI AUTOMATION DEVELOPER</span>
-      <h1>Building Smart <span>Automation Solutions.</span></h1>
+
+      <h1>
+        Building Smart <span>Automation Solutions.</span>
+      </h1>
+
       <p>
         I build practical automation workflows using n8n, AI Agents
         and integrations to simplify business processes and save time.
       </p>
+
       <a class="btn" href="#projects">Explore My Work</a>
     </section>
 
     <section id="projects" class="container">
+
       <h2 class="section-title">Featured Projects</h2>
-      <p class="section-desc">A selection of automation workflows and experiments.</p>
+
+      <p class="section-desc">
+        A selection of automation workflows and experiments.
+      </p>
 
       <div class="grid">
 
-        <article class="card">
-          <span class="status">PROTOTYPE</span>
-          <h3>Automotive Order Bot</h3>
-          <p>
-            An AI-powered Telegram assistant designed to receive customer
-            orders, process information and connect business tools.
-          </p>
-          <div class="tools">n8n · Telegram · AI Agent · Google Sheets · Gmail</div>
-        </article>
+        <!-- Automotive Order Bot -->
 
         <article class="card">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
+
+          <h3>Automotive Order Bot</h3>
+
+          <a class="project-preview" href="Automotive-Order-Bot.png" target="_blank" rel="noopener noreferrer">
+            <img src="Automotive-Order-Bot.png" alt="Automotive Order Bot n8n workflow preview">
+          </a>
+
+          <p>
+            An AI-powered Telegram assistant designed to receive customer
+            orders, collect order details and connect business tools.
+          </p>
+
+          <div class="tools">
+            n8n · Telegram · AI Agent · Google Sheets · Gmail
+          </div>
+
+          <div class="project-links">
+            <a href="Automotive-Order-Bot.png" target="_blank" rel="noopener noreferrer">View Workflow</a>
+            <a href="Automotive-Order-Bot-README.md" target="_blank" rel="noopener noreferrer">View README</a>
+            <a href="Automotive-Order-Bot-Portfolio.json" download>Download JSON</a>
+          </div>
+        </article>
+
+        <!-- Multi-Agent AI Assistant -->
+
+        <article class="card">
+          <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
+
           <h3>Multi-Agent AI Assistant</h3>
+
           <a class="project-preview" href="Multi-Agent.png" target="_blank" rel="noopener noreferrer">
             <img src="Multi-Agent.png" alt="Multi-Agent n8n workflow preview">
           </a>
+
           <p>
             A multi-agent automation system where a Manager Agent
             coordinates specialized AI agents to handle email,
             calendar events and contact management.
           </p>
+
           <div class="tools">
             n8n · AI Agents · Gemini · OpenRouter · Gmail · Google Calendar · Google Contacts
           </div>
+
           <div class="project-links">
             <a href="Multi-Agent.png" target="_blank" rel="noopener noreferrer">View Workflow</a>
             <a href="Multi-Agent-README.md" target="_blank" rel="noopener noreferrer">View README</a>
@@ -151,55 +311,89 @@
           </div>
         </article>
 
+        <!-- System Analysis -->
+
         <article class="card">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
+
           <h3>System Analysis – Multimodal AI Bot</h3>
+
+          <a class="project-preview" href="System-Analysis.png" target="_blank" rel="noopener noreferrer">
+            <img src="System-Analysis.png" alt="System Analysis n8n workflow preview">
+          </a>
+
           <p>
             An AI-powered Telegram bot that processes text, images,
             and voice messages using multiple AI models.
           </p>
+
           <div class="tools">
             n8n · Telegram · Google Gemini · OpenRouter · AI
           </div>
+
           <div class="project-links">
-            <a href="System-Analysis-README.md" target="_blank" rel="noopener noreferrer">View Project Details</a>
-            <a href="System-Analysis-Portfolio.json" download>Download Workflow</a>
+            <a href="System-Analysis.png" target="_blank" rel="noopener noreferrer">View Workflow</a>
+            <a href="System-Analysis-README.md" target="_blank" rel="noopener noreferrer">View README</a>
+            <a href="System-Analysis-Portfolio.json" download>Download JSON</a>
           </div>
         </article>
 
+        <!-- Telegram AI Appointment Assistant -->
+
         <article class="card">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
+
           <h3>Telegram AI Appointment Assistant</h3>
+
+          <a class="project-preview" href="Telegram-AI-Agent.png" target="_blank" rel="noopener noreferrer">
+            <img src="Telegram-AI-Agent.png" alt="Telegram AI Agent n8n workflow preview">
+          </a>
+
           <p>
             An AI-powered Telegram assistant that handles text and voice
             messages, transcribes audio, generates voice replies, and
             connects with Google Calendar and Google Sheets.
           </p>
+
           <div class="tools">
             n8n · Telegram · OpenRouter · Google Gemini · Google Calendar · Google Sheets
           </div>
+
           <div class="project-links">
-            <a href="Telegram-AI-Agent-README.md" target="_blank" rel="noopener noreferrer">View Project Details</a>
-            <a href="Telegram-AI-Agent-Portfolio.json" download>Download Workflow</a>
+            <a href="Telegram-AI-Agent.png" target="_blank" rel="noopener noreferrer">View Workflow</a>
+            <a href="Telegram-AI-Agent-README.md" target="_blank" rel="noopener noreferrer">View README</a>
+            <a href="Telegram-AI-Agent-Portfolio.json" download>Download JSON</a>
           </div>
         </article>
 
+        <!-- More Projects -->
+
         <article class="card">
           <span class="status">MORE PROJECTS COMING</span>
+
           <h3>More Workflow Solutions</h3>
+
           <p>
             More practical automation projects will be added here as
             they are completed and documented.
           </p>
-          <div class="tools">n8n · APIs · Integrations</div>
+
+          <div class="tools">
+            n8n · APIs · Integrations
+          </div>
         </article>
 
       </div>
     </section>
 
     <section id="skills" class="container">
+
       <h2 class="section-title">Tools & Technologies</h2>
-      <p class="section-desc">Technologies I work with in automation projects.</p>
+
+      <p class="section-desc">
+        Technologies I work with in automation projects.
+      </p>
+
       <div class="skills">
         <span class="skill">n8n</span>
         <span class="skill">AI Agents</span>
@@ -210,19 +404,28 @@
         <span class="skill">REST APIs</span>
         <span class="skill">Webhooks</span>
       </div>
+
     </section>
 
     <section id="contact" class="container">
+
       <div class="contact">
         <h2 class="section-title">Let's Build Something Smart.</h2>
-        <p class="section-desc">Open to automation projects and opportunities.</p>
+
+        <p class="section-desc">
+          Open to automation projects and opportunities.
+        </p>
+
         <a class="btn" href="mailto:YOUR_EMAIL@example.com">Contact Me</a>
       </div>
+
     </section>
+
   </main>
 
   <footer>
     © 2026 AI Automation Developer. All rights reserved.
   </footer>
+
 </body>
 </html>

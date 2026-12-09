@@ -5,12 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="AI Automation Developer portfolio showcasing n8n workflows, AI agents, API integrations and business automation solutions.">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Ebrahim Ghnam - AI Automation Developer portfolio showcasing n8n workflows, AI agents, API integrations and business automation solutions.">
+  <meta name="theme-color" content="#050505">
 
-  <title>AI Automation Developer | Portfolio</title>
+  <title>Ebrahim Ghnam | AI Automation Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #050505;
+      --surface: #101010;
+      --surface-light: #171717;
+      --white: #f5f5f5;
+      --ice: #e5e7eb;
+      --muted: #999999;
+      --border: #292929;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -19,13 +33,27 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
-  background: #000000;
-      color: #f4f6ff;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', Arial, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      top: -300px;
+      right: -200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.055), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     a {
@@ -38,13 +66,15 @@
       margin: auto;
     }
 
+    /* Header */
+
     header {
-      padding: 22px 0;
-      border-bottom: 1px solid #202943;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
       position: sticky;
       top: 0;
-      background: rgba(11, 16, 32, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(5,5,5,0.88);
+      backdrop-filter: blur(18px);
       z-index: 100;
     }
 
@@ -56,132 +86,225 @@
     }
 
     .logo {
-      font-size: 21px;
-      font-weight: bold;
-      color: #8b9cff;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: #999999;
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
-      color: #b9c2dc;
-      font-size: 14px;
+      gap: 28px;
+      color: #b5b5b5;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      transition: color 0.3s ease;
     }
 
     .nav-links a:hover {
-      color: #899aff;
+      color: #ffffff;
     }
 
+    /* Hero */
+
     .hero {
-      padding: 105px 0 90px;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      animation: heroReveal 1.1s ease both;
     }
 
     .tag {
-      color: #a5b4fc;
-      background: #1a2340;
-      padding: 8px 14px;
+      color: #dddddd;
+      border: 1px solid #363636;
+      background: rgba(255,255,255,0.035);
+      padding: 8px 15px;
       border-radius: 30px;
       display: inline-block;
-      font-size: 13px;
-      margin-bottom: 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
     }
 
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.1;
-      max-width: 780px;
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+      font-weight: 800;
+      margin-bottom: 15px;
     }
 
-    h1 span {
-      color: #899aff;
+    .hero h1 span {
+      display: block;
+      color: var(--ice);
+      background: linear-gradient(100deg, #ffffff, #aeb4bd, #ffffff);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 5s linear infinite;
+    }
+
+    .hero-role {
+      font-size: clamp(19px, 3vw, 27px);
+      color: #c7c7c7;
+      margin: 20px 0;
+      min-height: 42px;
+    }
+
+    .typing {
+      display: inline-block;
+      border-right: 2px solid #eeeeee;
+      padding-right: 5px;
+      animation: blink 0.8s step-end infinite;
     }
 
     .hero p {
-      color: #aab4cc;
-      max-width: 620px;
-      margin: 24px 0 30px;
-      font-size: 17px;
+      color: var(--muted);
+      max-width: 610px;
+      margin: 22px 0 32px;
+      font-size: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .btn {
       display: inline-block;
-      background: #7487ff;
-      color: white;
-      padding: 13px 23px;
-      border-radius: 8px;
-      font-weight: bold;
+      background: var(--white);
+      color: #080808;
+      padding: 13px 24px;
+      border: 1px solid var(--white);
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
       transition: 0.3s ease;
     }
 
     .btn:hover {
-      background: #5e73f0;
-      transform: translateY(-2px);
+      background: transparent;
+      color: white;
+      transform: translateY(-3px);
     }
 
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border-color: #444444;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: black;
+    }
+
+    .scroll-note {
+      color: #777777;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 65px;
+    }
+
+    /* Sections */
+
     section {
-      padding: 65px 0;
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      color: #999999;
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      display: block;
     }
 
     .section-title {
-      font-size: 30px;
-      margin-bottom: 12px;
+      font-size: clamp(27px, 4vw, 36px);
+      letter-spacing: -1px;
+      margin-bottom: 10px;
     }
 
     .section-desc {
-      color: #aab4cc;
-      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 14px;
     }
+
+    /* Projects */
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
-   background: #101010;
-      border: 1px solid #273451;
-      border-radius: 14px;
-      padding: 25px;
+      background: linear-gradient(145deg, #121212, #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
       overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: #596da9;
+      transform: translateY(-7px);
+      border-color: #777777;
+      box-shadow: 0 15px 40px rgba(255,255,255,0.045);
     }
 
     .card h3 {
-      font-size: 20px;
-      margin-bottom: 12px;
+      font-size: 19px;
+      margin-bottom: 13px;
+      letter-spacing: -0.4px;
     }
 
     .card p {
-      color: #aab4cc;
-      font-size: 14px;
+      color: #aaaaaa;
+      font-size: 13px;
       margin-bottom: 18px;
     }
 
     .status {
-      color: #a5b4fc;
-      font-size: 12px;
-      margin-bottom: 12px;
+      color: #c7c7c7;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      margin-bottom: 13px;
       display: block;
     }
 
     .tools {
-      color: #a5b4fc;
-      font-size: 13px;
+      color: #d1d1d1;
+      font-size: 12px;
+      line-height: 1.9;
     }
 
     .project-preview {
       display: block;
       margin: 0 0 20px;
-      border-radius: 9px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #394b78;
-      background: #0b1020;
+      border: 1px solid #333333;
+      background: #080808;
     }
 
     .project-preview img {
@@ -189,33 +312,36 @@
       width: 100%;
       height: 190px;
       object-fit: contain;
-      transition: transform 0.3s ease;
+      transition: transform 0.4s ease;
     }
 
     .project-preview:hover img {
-      transform: scale(1.03);
+      transform: scale(1.04);
     }
 
     .project-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 9px;
       margin-top: 20px;
-      font-size: 13px;
+      font-size: 11px;
     }
 
     .project-links a {
-      color: #a5b4fc;
-      border: 1px solid #394b78;
-      padding: 8px 12px;
-      border-radius: 7px;
+      color: #dddddd;
+      border: 1px solid #3a3a3a;
+      padding: 8px 10px;
+      border-radius: 6px;
       transition: 0.3s ease;
     }
 
     .project-links a:hover {
-      background: #1a2340;
-      border-color: #7487ff;
+      background: #f1f1f1;
+      color: #080808;
+      border-color: white;
     }
+
+    /* Skills */
 
     .skills {
       display: flex;
@@ -224,22 +350,30 @@
     }
 
     .skill {
-      background: #17213b;
-      border: 1px solid #293858;
-      padding: 10px 15px;
-      border-radius: 8px;
-      color: #cbd5f5;
-      font-size: 14px;
+      background: #111111;
+      border: 1px solid #303030;
+      padding: 11px 17px;
+      border-radius: 7px;
+      color: #dddddd;
+      font-size: 13px;
+      transition: 0.3s ease;
     }
 
-    /* Contact Section */
+    .skill:hover {
+      background: #eeeeee;
+      color: #080808;
+      border-color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Contact */
 
     .contact {
       text-align: center;
-      background: #101010;
-      border: 1px solid #273451;
+      background: linear-gradient(145deg, #131313, #090909);
+      border: 1px solid #303030;
       border-radius: 16px;
-      padding: 50px 25px;
+      padding: 55px 25px;
     }
 
     .contact .section-desc {
@@ -256,22 +390,23 @@
     }
 
     .contact-item {
-      background: #17213b;
-      border: 1px solid #293858;
-      border-radius: 10px;
+      background: #0b0b0b;
+      border: 1px solid #333333;
+      border-radius: 9px;
       padding: 15px 20px;
       min-width: 230px;
     }
 
     .contact-label {
       display: block;
-      color: #899aff;
-      font-size: 12px;
+      color: #999999;
+      font-size: 10px;
+      letter-spacing: 2px;
       margin-bottom: 5px;
     }
 
     .contact-value {
-      color: #e1e7ff;
+      color: #eeeeee;
       font-size: 14px;
       overflow-wrap: anywhere;
     }
@@ -287,48 +422,109 @@
     .contact-btn {
       display: inline-block;
       padding: 12px 22px;
-      border-radius: 8px;
-      background: #7487ff;
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
+      border-radius: 7px;
+      background: white;
+      color: #080808;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid white;
       transition: 0.3s ease;
     }
 
     .contact-btn:hover {
-      background: #5e73f0;
-      transform: translateY(-2px);
+      background: transparent;
+      color: white;
+      transform: translateY(-3px);
     }
 
     .contact-btn.secondary {
-      background: #17213b;
-      border: 1px solid #394b78;
+      background: transparent;
+      color: white;
+      border-color: #444444;
     }
 
     .contact-btn.secondary:hover {
-      background: #263454;
+      background: white;
+      color: black;
     }
+
+    /* Footer */
 
     footer {
       text-align: center;
-      color: #75809b;
+      color: #777777;
       padding: 30px 0;
-      border-top: 1px solid #202943;
-      font-size: 13px;
+      border-top: 1px solid #242424;
+      font-size: 12px;
     }
+
+    /* Scroll Animations */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    /* Mobile */
 
     @media(max-width: 600px) {
       .nav-links {
-        gap: 10px;
-        font-size: 12px;
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .logo {
+        font-size: 19px;
       }
 
       .hero {
-        padding: 75px 0 60px;
+        min-height: 570px;
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      section {
+        padding: 60px 0;
       }
 
       .card {
-        padding: 20px;
+        padding: 19px;
       }
 
       .project-preview img {
@@ -336,7 +532,7 @@
       }
 
       .contact {
-        padding: 35px 18px;
+        padding: 38px 17px;
       }
 
       .contact-item {
@@ -345,6 +541,24 @@
 
       .contact-btn {
         width: 100%;
+      }
+
+      .scroll-note {
+        margin-top: 45px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
@@ -355,7 +569,7 @@
   <header>
     <div class="container">
       <nav>
-        <a class="logo" href="#">Automation.dev</a>
+        <a class="logo" href="#">EG<span>.</span></a>
 
         <div class="nav-links">
           <a href="#projects">Projects</a>
@@ -371,35 +585,52 @@
     <!-- Hero Section -->
 
     <section class="hero container">
-      <span class="tag">AI AUTOMATION DEVELOPER</span>
+      <div class="hero-content">
 
-      <h1>
-        Building Smart <span>Automation Solutions.</span>
-      </h1>
+        <span class="tag">WELCOME TO MY PORTFOLIO</span>
 
-      <p>
-        I build practical automation workflows using n8n, AI Agents
-        and integrations to simplify business processes and save time.
-      </p>
+        <h1>
+          Ebrahim
+          <span>Ghnam.</span>
+        </h1>
 
-      <a class="btn" href="#projects">Explore My Work</a>
+        <div class="hero-role">
+          I'm an <span class="typing" id="typing"></span>
+        </div>
+
+        <p>
+          I build practical automation workflows using n8n, AI Agents
+          and integrations to simplify business processes and save time.
+          Turning ideas into intelligent automation solutions.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn" href="#projects">Explore My Work ↗</a>
+          <a class="btn btn-outline" href="#contact">Get In Touch</a>
+        </div>
+
+        <div class="scroll-note">
+          SCROLL TO EXPLORE ↓
+        </div>
+
+      </div>
     </section>
 
     <!-- Projects Section -->
 
     <section id="projects" class="container">
 
-      <h2 class="section-title">Featured Projects</h2>
-
-      <p class="section-desc">
-        A selection of automation workflows and experiments.
-      </p>
+      <div class="section-heading reveal">
+        <span class="section-label">MY WORK</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">
+          A selection of automation workflows and experiments.
+        </p>
+      </div>
 
       <div class="grid">
 
-        <!-- Automotive Order Bot -->
-
-        <article class="card">
+        <article class="card reveal">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
 
           <h3>Automotive Order Bot</h3>
@@ -424,9 +655,7 @@
           </div>
         </article>
 
-        <!-- Multi-Agent AI Assistant -->
-
-        <article class="card">
+        <article class="card reveal">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
 
           <h3>Multi-Agent AI Assistant</h3>
@@ -452,9 +681,7 @@
           </div>
         </article>
 
-        <!-- System Analysis -->
-
-        <article class="card">
+        <article class="card reveal">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
 
           <h3>System Analysis – Multimodal AI Bot</h3>
@@ -479,9 +706,7 @@
           </div>
         </article>
 
-        <!-- Telegram AI Appointment Assistant -->
-
-        <article class="card">
+        <article class="card reveal">
           <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
 
           <h3>Telegram AI Appointment Assistant</h3>
@@ -507,9 +732,7 @@
           </div>
         </article>
 
-        <!-- More Projects -->
-
-        <article class="card">
+        <article class="card reveal">
           <span class="status">MORE PROJECTS COMING</span>
 
           <h3>More Workflow Solutions</h3>
@@ -531,13 +754,15 @@
 
     <section id="skills" class="container">
 
-      <h2 class="section-title">Tools & Technologies</h2>
+      <div class="section-heading reveal">
+        <span class="section-label">MY TOOLKIT</span>
+        <h2 class="section-title">Tools & Technologies</h2>
+        <p class="section-desc">
+          Technologies I work with in automation projects.
+        </p>
+      </div>
 
-      <p class="section-desc">
-        Technologies I work with in automation projects.
-      </p>
-
-      <div class="skills">
+      <div class="skills reveal">
         <span class="skill">n8n</span>
         <span class="skill">AI Agents</span>
         <span class="skill">Prompt Engineering</span>
@@ -554,7 +779,9 @@
 
     <section id="contact" class="container">
 
-      <div class="contact">
+      <div class="contact reveal">
+
+        <span class="section-label">LET'S CONNECT</span>
 
         <h2 class="section-title">Let's Build Something Smart.</h2>
 
@@ -583,13 +810,11 @@
 
         <div class="contact-actions">
 
-          <a class="contact-btn"
-             href="mailto:ebrahimghnam40@gmail.com">
+          <a class="contact-btn" href="mailto:ebrahimghnam40@gmail.com">
             Email Me
           </a>
 
-          <a class="contact-btn secondary"
-             href="tel:+201010488485">
+          <a class="contact-btn secondary" href="tel:+201010488485">
             Call Me
           </a>
 
@@ -609,8 +834,76 @@
   </main>
 
   <footer>
-    © 2026 AI Automation Developer. All rights reserved.
+    © 2026 Ebrahim Ghnam. All rights reserved.
   </footer>
+
+  <script>
+    // Typing animation
+
+    const typingElement = document.getElementById("typing");
+
+    const words = [
+      "AI Automation Developer",
+      "n8n Workflow Builder",
+      "AI Agent Enthusiast"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+
+      if (!deleting) {
+        typingElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1500);
+          return;
+        }
+      } else {
+        typingElement.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
+
+      setTimeout(typeEffect, deleting ? 45 : 85);
+    }
+
+    typeEffect();
+
+    // Reveal elements when scrolling
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+    }
+  </script>
 
 </body>
 </html>

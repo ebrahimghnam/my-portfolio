@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Ebrahim Ghnam - AI Automation Developer portfolio showcasing n8n workflows, AI agents, API integrations and business automation solutions.">
+  <meta name="description" content="Ebrahim Ghnam - AI Automation Developer building n8n workflows, AI agents, API integrations and business automation solutions.">
   <meta name="theme-color" content="#050505">
 
   <title>Ebrahim Ghnam | AI Automation Developer</title>
@@ -73,8 +73,9 @@
       border-bottom: 1px solid rgba(255,255,255,0.09);
       position: sticky;
       top: 0;
-      background: rgba(5,5,5,0.88);
+      background: rgba(5,5,5,0.92);
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       z-index: 100;
     }
 
@@ -90,6 +91,7 @@
       font-weight: 800;
       letter-spacing: -1px;
       color: var(--white);
+      flex-shrink: 0;
     }
 
     .logo span {
@@ -98,9 +100,11 @@
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 23px;
       color: #b5b5b5;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .nav-links a {
@@ -220,7 +224,7 @@
       margin-top: 65px;
     }
 
-    /* Sections */
+    /* General Sections */
 
     section {
       padding: 85px 0;
@@ -247,6 +251,70 @@
     .section-desc {
       color: var(--muted);
       font-size: 14px;
+    }
+
+    /* About */
+
+    .about-content {
+      max-width: 850px;
+      background: linear-gradient(145deg, #121212, #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 35px;
+    }
+
+    .about-content p {
+      color: #b5b5b5;
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .about-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-content strong {
+      color: #eeeeee;
+      font-weight: 600;
+    }
+
+    /* Services */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #121212, #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 27px;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #777777;
+    }
+
+    .service-number {
+      color: #777777;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 23px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #aaaaaa;
+      font-size: 13px;
     }
 
     /* Projects */
@@ -364,6 +432,39 @@
       color: #080808;
       border-color: white;
       transform: translateY(-3px);
+    }
+
+    /* Workflow Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 17px;
+    }
+
+    .process-step {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0d0d0d;
+    }
+
+    .process-step span {
+      color: #888888;
+      font-size: 11px;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .process-step h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      color: #999999;
+      font-size: 13px;
     }
 
     /* Contact */
@@ -496,14 +597,10 @@
 
     /* Mobile */
 
-    @media(max-width: 600px) {
+    @media(max-width: 760px) {
       .nav-links {
         gap: 12px;
         font-size: 11px;
-      }
-
-      .logo {
-        font-size: 19px;
       }
 
       .hero {
@@ -515,12 +612,61 @@
         letter-spacing: -2px;
       }
 
+      section {
+        padding: 65px 0;
+      }
+    }
+
+    @media(max-width: 480px) {
+      header {
+        padding: 14px 0;
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+        font-size: 10px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .hero {
+        min-height: 540px;
+        padding: 65px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(43px, 12vw, 60px);
+      }
+
       .hero p {
         font-size: 14px;
       }
 
-      section {
-        padding: 60px 0;
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-buttons .btn {
+        text-align: center;
+      }
+
+      .scroll-note {
+        margin-top: 45px;
+      }
+
+      .about-content {
+        padding: 23px;
       }
 
       .card {
@@ -541,10 +687,6 @@
 
       .contact-btn {
         width: 100%;
-      }
-
-      .scroll-note {
-        margin-top: 45px;
       }
     }
 
@@ -569,11 +711,14 @@
   <header>
     <div class="container">
       <nav>
-        <a class="logo" href="#">EG<span>.</span></a>
+        <a class="logo" href="#home">EG<span>.</span></a>
 
         <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
+          <a href="#process">Process</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -582,9 +727,9 @@
 
   <main>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
 
-    <section class="hero container">
+    <section class="hero container" id="home">
       <div class="hero-content">
 
         <span class="tag">WELCOME TO MY PORTFOLIO</span>
@@ -600,8 +745,8 @@
 
         <p>
           I build practical automation workflows using n8n, AI Agents
-          and integrations to simplify business processes and save time.
-          Turning ideas into intelligent automation solutions.
+          and API integrations to simplify business processes,
+          connect applications and reduce repetitive tasks.
         </p>
 
         <div class="hero-buttons">
@@ -616,7 +761,83 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- About -->
+
+    <section id="about" class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-label">ABOUT ME</span>
+        <h2 class="section-title">Turning Ideas Into Automation.</h2>
+      </div>
+
+      <div class="about-content reveal">
+        <p>
+          I'm <strong>Ebrahim Ghnam</strong>, an aspiring AI Automation
+          Developer interested in building intelligent workflows
+          and practical automation solutions.
+        </p>
+
+        <p>
+          I work with <strong>n8n, AI Agents, APIs and automation tools</strong>
+          to connect applications, streamline repetitive tasks and
+          improve business processes.
+        </p>
+
+        <p>
+          I'm continuously learning and developing hands-on projects
+          to turn ideas into useful, real-world solutions.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Services -->
+
+    <section id="services" class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-label">WHAT I BUILD</span>
+        <h2 class="section-title">Automation Services</h2>
+        <p class="section-desc">
+          Practical automation concepts designed to make everyday
+          business operations simpler and more efficient.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card reveal">
+          <span class="service-number">01 / AI</span>
+          <h3>AI Agents</h3>
+          <p>
+            AI-powered assistants that understand requests,
+            process information and connect with useful business tools.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">02 / AUTOMATION</span>
+          <h3>Business Automation</h3>
+          <p>
+            Automated workflows that reduce repetitive tasks,
+            organize information and connect everyday applications.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">03 / INTEGRATION</span>
+          <h3>API Integrations</h3>
+          <p>
+            Connecting platforms and services through APIs and webhooks
+            to help applications exchange information.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Projects -->
 
     <section id="projects" class="container">
 
@@ -624,7 +845,7 @@
         <span class="section-label">MY WORK</span>
         <h2 class="section-title">Featured Projects</h2>
         <p class="section-desc">
-          A selection of automation workflows and experiments.
+          A selection of automation workflows and hands-on experiments.
         </p>
       </div>
 
@@ -750,7 +971,7 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills -->
 
     <section id="skills" class="container">
 
@@ -758,7 +979,7 @@
         <span class="section-label">MY TOOLKIT</span>
         <h2 class="section-title">Tools & Technologies</h2>
         <p class="section-desc">
-          Technologies I work with in automation projects.
+          Technologies I use while building automation projects.
         </p>
       </div>
 
@@ -775,7 +996,61 @@
 
     </section>
 
-    <!-- Contact Section -->
+    <!-- Workflow Process -->
+
+    <section id="process" class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-label">HOW I WORK</span>
+        <h2 class="section-title">My Workflow Process</h2>
+        <p class="section-desc">
+          A simple approach to designing and building automation solutions.
+        </p>
+      </div>
+
+      <div class="process-grid">
+
+        <article class="process-step reveal">
+          <span>STEP 01</span>
+          <h3>Understand</h3>
+          <p>
+            Understand the task, identify repetitive processes
+            and define the desired outcome.
+          </p>
+        </article>
+
+        <article class="process-step reveal">
+          <span>STEP 02</span>
+          <h3>Design</h3>
+          <p>
+            Plan the workflow structure, required tools
+            and how information should move.
+          </p>
+        </article>
+
+        <article class="process-step reveal">
+          <span>STEP 03</span>
+          <h3>Build & Connect</h3>
+          <p>
+            Build the automation and connect the required
+            applications, APIs and AI services.
+          </p>
+        </article>
+
+        <article class="process-step reveal">
+          <span>STEP 04</span>
+          <h3>Test & Improve</h3>
+          <p>
+            Test the workflow, identify issues
+            and refine the solution.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- Contact -->
 
     <section id="contact" class="container">
 
@@ -786,7 +1061,7 @@
         <h2 class="section-title">Let's Build Something Smart.</h2>
 
         <p class="section-desc">
-          Open to Automation Developer opportunities,
+          Open to AI Automation Developer opportunities,
           freelance projects and business collaborations.
         </p>
 
@@ -877,13 +1152,23 @@
       setTimeout(typeEffect, deleting ? 45 : 85);
     }
 
-    typeEffect();
+    // Respect reduced-motion preferences
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion) {
+      typingElement.textContent = words[0];
+    } else {
+      typeEffect();
+    }
 
     // Reveal elements when scrolling
 
     const revealElements = document.querySelectorAll(".reveal");
 
-    if ("IntersectionObserver" in window) {
+    if (!reduceMotion && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {

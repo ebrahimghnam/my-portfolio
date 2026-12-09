@@ -44,11 +44,26 @@
     .card {
       background: #121a30; border: 1px solid #273451;
       border-radius: 14px; padding: 25px;
+      overflow: hidden;
     }
     .card h3 { font-size: 20px; margin-bottom: 12px; }
     .card p { color: #aab4cc; font-size: 14px; margin-bottom: 18px; }
     .status { color: #a5b4fc; font-size: 12px; margin-bottom: 12px; display: block; }
     .tools { color: #a5b4fc; font-size: 13px; }
+    .project-preview {
+      display: block;
+      margin: 0 0 20px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #394b78;
+    }
+    .project-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+    .project-preview:hover img { transform: scale(1.03); }
     .project-links {
       display: flex;
       flex-wrap: wrap;
@@ -62,9 +77,7 @@
       padding: 8px 12px;
       border-radius: 7px;
     }
-    .project-links a:hover {
-      background: #1a2340;
-    }
+    .project-links a:hover { background: #1a2340; }
     .skills { display: flex; flex-wrap: wrap; gap: 12px; }
     .skill { background: #17213b; border: 1px solid #293858; padding: 10px 15px; border-radius: 8px; color: #cbd5f5; }
     .contact { text-align: center; background: #121a30; border-radius: 16px; padding: 45px 20px; }
@@ -72,6 +85,7 @@
     @media(max-width: 600px) {
       .nav-links { gap: 10px; font-size: 12px; }
       .hero { padding: 75px 0 60px; }
+      .card { padding: 20px; }
     }
   </style>
 </head>
@@ -105,6 +119,7 @@
       <p class="section-desc">A selection of automation workflows and experiments.</p>
 
       <div class="grid">
+
         <article class="card">
           <span class="status">PROTOTYPE</span>
           <h3>Automotive Order Bot</h3>
@@ -116,13 +131,24 @@
         </article>
 
         <article class="card">
-          <span class="status">IN PROGRESS</span>
-          <h3>Instagram Automation</h3>
+          <span class="status">PROTOTYPE – UNDER DEVELOPMENT</span>
+          <h3>Multi-Agent AI Assistant</h3>
+          <a class="project-preview" href="Multi-Agent.png" target="_blank" rel="noopener noreferrer">
+            <img src="Multi-Agent.png" alt="Multi-Agent n8n workflow preview">
+          </a>
           <p>
-            An automation project focused on handling Instagram messages
-            and connecting social media interactions with workflows.
+            A multi-agent automation system where a Manager Agent
+            coordinates specialized AI agents to handle email,
+            calendar events and contact management.
           </p>
-          <div class="tools">n8n · Instagram API · Meta Webhooks</div>
+          <div class="tools">
+            n8n · AI Agents · Gemini · OpenRouter · Gmail · Google Calendar · Google Contacts
+          </div>
+          <div class="project-links">
+            <a href="Multi-Agent.png" target="_blank" rel="noopener noreferrer">View Workflow</a>
+            <a href="Multi-Agent-README.md" target="_blank" rel="noopener noreferrer">View README</a>
+            <a href="Multi-Agent-Portfolio.json" download>Download JSON</a>
+          </div>
         </article>
 
         <article class="card">
@@ -167,6 +193,7 @@
           </p>
           <div class="tools">n8n · APIs · Integrations</div>
         </article>
+
       </div>
     </section>
 

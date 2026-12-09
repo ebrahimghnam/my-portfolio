@@ -1,0 +1,341 @@
+
+{
+  "name": "Automotive Order Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "YOUR_BUSINESS_EMAIL",
+        "subject": "New Automotive Spare Parts Order",
+        "message": "={{ $json.chatInput }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [816, 32],
+      "id": "441b6ae5-9ee0-424d-a97d-628d2b64067e",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Automotive Orders"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "تاريخ الطلب ": "={{ $now.toISO() }}",
+            "اسم العميل": "={{ $json.customer_name }}",
+            " ماركة وموديل السياره ": "={{ $json.car_model }}",
+            "اسم القطعه": "={{ $json.part_name }}",
+            "سنة الصنع": "={{ $json.car_year }}"
+          },
+          "matchingColumns": ["message"],
+          "schema": [
+            {
+              "id": "تاريخ الطلب ",
+              "displayName": "تاريخ الطلب ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم القطعه",
+              "displayName": "اسم القطعه",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " ماركة وموديل السياره ",
+              "displayName": " ماركة وموديل السياره ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "سنة الصنع",
+              "displayName": "سنة الصنع",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [512, 32],
+      "id": "8f06a724-80ef-4f5f-b431-7dbb696ed424",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "updates": ["message"],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [-704, 192],
+      "id": "ee94ce44-02e5-452b-bad2-44ae006b0984",
+      "name": "Telegram Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $('AI Agent').item.json.output.replace('[ORDER_COMPLETE]', '').trim() }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [592, 384],
+      "id": "179b06ef-0265-4041-83a3-0eef524f06f1",
+      "name": "Send a text message"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Telegram Trigger').item.json.message.text }}",
+        "options": {
+          "systemMessage": "أنت موظف مبيعات في محل قطع غيار سيارات. تحدث باللهجة المصرية البسيطة والمهذبة.\n\nمهمتك جمع تفاصيل طلب العميل بالتدريج:\n\n- اسم قطعة الغيار المطلوبة.\n- ماركة وموديل السيارة.\n- سنة الصنع.\n- الناحية المطلوبة، يمين أو شمال، إذا كانت القطعة لها ناحية.\n- الكمية.\n\nاسأل سؤالًا واحدًا فقط في كل رسالة عن أهم معلومة ناقصة.\nاستفد من سجل المحادثة ولا تطلب من العميل تكرار معلومة قالها سابقًا.\nلا تخترع أسعارًا أو تؤكد توفر قطعة دون بيانات موثوقة.\nعندما تكتمل التفاصيل، لخّص الطلب للعميل وأخبره أن المحل سيراجعه.\nاجعل ردك قصيرًا وطبيعيًا، ولا تعرض بيانات JSON للعميل.\nإذا اكتملت كل تفاصيل الطلب، أضف في نهاية ردك العلامة [ORDER_COMPLETE].\nإذا كانت هناك أي معلومة ناقصة، لا تضف هذه العلامة.\nمهم جدًا: عند اكتمال بيانات الطلب كلها، يجب أن يكون آخر جزء في ردك هو النص [ORDER_COMPLETE] حرفيًا، بدون تغيير أو حذف.\nاسأل العميل سؤالًا واحدًا في كل رسالة.\n\nعندما يكتمل الطلب، أضف العلامة [ORDER_COMPLETE] في نهاية الرد."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [-480, 224],
+      "id": "ffe1c210-d683-4d0c-a7f7-2c94ef68d1a3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "liquid/lfm-2.5-2.6b:free",
+        "options": {
+          "maxRetries": 2,
+          "providerRouting": {
+            "allowFallbacks": true
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [-720, 528],
+      "id": "dcd0f5f7-aa96-4b3d-bd14-47d93639961c",
+      "name": "OpenRouter Chat Model1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [-448, 560],
+      "id": "764ec40a-fee7-488a-94a8-7ea970104629",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c665cb8d-26b6-40cc-b225-e9a33ce09890",
+              "leftValue": "={{ $json.order_complete }}",
+              "rightValue": "[ORDER_COMPLETE]",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [176, 272],
+      "id": "2b5e5900-b54e-4ccc-96ae-16a6a62a37d4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = String($('AI Agent').item.json.output ?? '');\n\nfunction get(pattern) {\n  const match = text.match(pattern);\n  return match ? String(match[1] ?? match[2] ?? '').trim() : '';\n}\n\nreturn [{\n  json: {\n    customer_name: get(/اسم العميل:\\s*(.+)/),\n    part_name: get(/اسم القطعة:\\s*(.+)/),\n    car_model: get(/ماركة و(?:موديل|سياسة) السيارة:\\s*(.+)/),\n    car_year: get(/سنة الصنع:\\s*(.+)/),\n    side: get(/الناحية المطلوبة:\\s*(.+)/),\n    quantity: get(/الكمية:\\s*(.+)/),\n    order_complete: text.includes('[ORDER_COMPLETE]')\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-144, 320],
+      "id": "a32659bd-2c71-481a-921e-b8d0e8f0f0b3",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.myNewField = 1;\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [304, 128],
+      "id": "2ebf92e9-6a98-47d6-9252-d3a025bbf002",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Send a message": {
+      "main": [[]]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [[]]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "tags": []
+}
